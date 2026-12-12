@@ -11,6 +11,7 @@ const PRESETS = {
   musicmix: { categories: ['General knowledge', '90s music', 'Pop culture'] },
   kids:     { categories: ['Disney & Pixar', 'Animals & nature', 'Cartoons & animation', 'Books & stories', 'Science & space'] },
   pictures: { categories: ['Flags', 'Landmarks', 'Art & Paintings', 'Famous people', 'Images'] },
+  holiday:  { categories: ['Christmas & holidays', 'Food & drink', 'Music — all eras', 'Movies & TV'] },
 };
 
 const MUSIC_CATS = new Set([

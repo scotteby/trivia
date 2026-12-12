@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/api/rooms", "destination": "/api/rooms" },
-    { "source": "/api/questions", "destination": "/api/questions" }
+    { "source": "/api/questions", "destination": "/api/questions" },
+    { "source": "/holiday-party", "destination": "/holiday-party.html" }
   ]
 }

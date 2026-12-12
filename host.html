@@ -56,6 +56,14 @@
   ALTER TABLE players DISABLE ROW LEVEL SECURITY;
 -->
 <link rel="stylesheet" href="styles/design-system.css">
+<!-- Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18630227130"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18630227130');
+</script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
@@ -201,6 +209,7 @@ const PRESETS = {
   kids:     { name: 'Kids night',          desc: 'Family friendly fun',     icon: '⭐' },
   pictures: { name: 'Picture round',       desc: 'Flags, landmarks & art',  icon: '🖼️', isImage: true },
   musicmix: { name: 'Music + general mix', desc: 'The crowd favourite',     icon: '🎶', isMusic: true, popular: true },
+  holiday:  { name: 'Holiday party',       desc: 'Christmas & seasonal fun', icon: '🎄' },
 };
 
 const CATEGORY_DATA = [
@@ -1166,6 +1175,9 @@ function unlockAudio() {
 
 async function startGame() {
   unlockAudio();
+  if (typeof gtag === 'function') {
+    gtag('event', 'conversion', { 'send_to': 'AW-18630227130/GAME_HOSTED_LABEL' });
+  }
 
   if (state.hostPlayer) {
     const q = state.room.questions?.[0];
@@ -2180,6 +2192,12 @@ state.customCats = loadCustomCats();
 state.tvMode = localStorage.getItem('trivia-tv-mode') === 'true';
 
 async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const urlPreset = params.get('preset');
+  const urlRounds = params.get('rounds');
+  if (urlPreset && PRESETS[urlPreset]) state.preset = urlPreset;
+  if (urlRounds && [2, 3, 4].includes(+urlRounds)) state.rounds = +urlRounds;
+
   const savedCode = localStorage.getItem(HOST_ROOM_CODE_KEY);
   if (savedCode) {
     try {
