@@ -2041,9 +2041,58 @@ function showResults() {
       </div>
 
       <button class="btn-primary" onclick="playAgain()">Play again</button>
-      <div style="text-align:center;margin-top:10px;"><a href="index.html" style="font-size:13px;color:#94a3b8;text-decoration:none;">← Back to home</a></div>
+
+      <div id="hostFeedback" style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin-top:14px;text-align:center;">
+        <div style="font-size:14px;font-weight:500;color:#e2e8f0;margin-bottom:12px;">How'd it go?</div>
+        <div style="display:flex;gap:14px;justify-content:center;margin-bottom:12px;">
+          <button id="hfThumbUp"   onclick="hfSetRating('up')"
+            style="background:#0f172a;border:2px solid #334155;border-radius:12px;padding:10px 20px;font-size:26px;cursor:pointer;transition:border-color .15s;">👍</button>
+          <button id="hfThumbDown" onclick="hfSetRating('down')"
+            style="background:#0f172a;border:2px solid #334155;border-radius:12px;padding:10px 20px;font-size:26px;cursor:pointer;transition:border-color .15s;">👎</button>
+        </div>
+        <div id="hfExtra" style="display:none;">
+          <textarea id="hfMsg" rows="2" placeholder="Anything we should fix or add? (optional)"
+            style="width:100%;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:9px 12px;font-size:13px;color:#e2e8f0;resize:none;outline:none;margin-bottom:8px;font-family:inherit;"></textarea>
+          <input id="hfEmail" type="email" placeholder="your@email.com (optional)"
+            style="width:100%;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:9px 12px;font-size:13px;color:#e2e8f0;outline:none;margin-bottom:10px;font-family:inherit;" />
+          <button id="hfSend" onclick="hfSubmit()"
+            style="background:#0ea5e9;border:none;border-radius:9px;padding:10px 20px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;">Send feedback</button>
+        </div>
+        <div id="hfStatus" style="font-size:13px;min-height:16px;margin-top:6px;color:#34d399;"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:12px;"><a href="index.html" style="font-size:13px;color:#94a3b8;text-decoration:none;">← Back to home</a></div>
     </div>
   `);
+}
+
+let _hfRating = null;
+function hfSetRating(r) {
+  _hfRating = r;
+  const up   = document.getElementById('hfThumbUp');
+  const down = document.getElementById('hfThumbDown');
+  const extra = document.getElementById('hfExtra');
+  if (up)    up.style.borderColor   = r === 'up'   ? '#34d399' : '#334155';
+  if (down)  down.style.borderColor = r === 'down' ? '#f87171' : '#334155';
+  if (extra) extra.style.display = 'block';
+}
+async function hfSubmit() {
+  if (!_hfRating) return;
+  const msg   = document.getElementById('hfMsg')?.value?.trim() || '';
+  const email = document.getElementById('hfEmail')?.value?.trim() || '';
+  const statusEl = document.getElementById('hfStatus');
+  const sendBtn  = document.getElementById('hfSend');
+  if (sendBtn) sendBtn.disabled = true;
+  try {
+    await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating: _hfRating, message: msg || null, email: email || null, page: 'host', game_id: state.room?.id || null }),
+    });
+  } catch(e) {}
+  if (statusEl) statusEl.textContent = '✓ Thanks for the feedback!';
+  const extra = document.getElementById('hfExtra');
+  if (extra) extra.style.display = 'none';
 }
 
 async function playAgain() {
@@ -2234,5 +2283,6 @@ async function init() {
 }
 init();
 </script>
+<script src="/feedback-modal.js"></script>
 </body>
 </html>
