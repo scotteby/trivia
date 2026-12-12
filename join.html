@@ -23,6 +23,14 @@
 <meta name="twitter:image" content="https://quizzli.app/og-image.png" />
 <title>Join Game — Quizzli</title>
 <link rel="stylesheet" href="styles/design-system.css">
+<!-- Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18630227130"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18630227130');
+</script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; }
@@ -1010,9 +1018,44 @@ async function showPlayerResults() {
         <button class="btn-outline" style="font-size:13px;padding:10px;" onclick="shareRoom()">Share join link</button>
       </div>
 
+      <div style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(99,102,241,0.08));border:1px solid #0284c7;border-radius:14px;padding:20px 16px;margin-bottom:12px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🎉</div>
+        <div style="font-size:17px;font-weight:500;color:#e2e8f0;margin-bottom:4px;">Host your own game — free</div>
+        <div style="font-size:13px;color:#94a3b8;margin-bottom:14px;">No account needed. AI generates fresh questions in seconds.</div>
+        <a href="host.html" style="display:block;background:#0ea5e9;color:#fff;text-decoration:none;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:500;margin-bottom:12px;">Start hosting →</a>
+        <div id="hostCtaEmail" style="border-top:1px solid #334155;padding-top:12px;">
+          <div style="font-size:13px;color:#94a3b8;margin-bottom:8px;">Get notified of new features</div>
+          <div style="display:flex;gap:8px;">
+            <input id="hostEmailInput" type="email" placeholder="your@email.com"
+              style="flex:1;background:#0f172a;border:1px solid #475569;border-radius:8px;padding:8px 12px;font-size:13px;color:#e2e8f0;outline:none;"
+              onkeydown="if(event.key==='Enter')submitHostInterest()" />
+            <button onclick="submitHostInterest()" style="background:rgba(14,165,233,0.15);border:1px solid #0284c7;border-radius:8px;padding:8px 12px;font-size:13px;color:#0ea5e9;cursor:pointer;white-space:nowrap;">Notify me</button>
+          </div>
+          <div id="hostEmailStatus" style="font-size:13px;min-height:18px;margin-top:6px;"></div>
+        </div>
+      </div>
+
       <a href="index.html" style="display:block;text-align:center;font-size:13px;color:#94a3b8;text-decoration:none;padding:8px;">← Back to home</a>
     </div>
   `);
+}
+
+async function submitHostInterest() {
+  const input = document.getElementById('hostEmailInput');
+  const statusEl = document.getElementById('hostEmailStatus');
+  const email = input?.value?.trim();
+  if (!email || !email.includes('@')) {
+    if (statusEl) { statusEl.textContent = 'Enter a valid email.'; statusEl.style.color = '#f87171'; }
+    return;
+  }
+  if (statusEl) { statusEl.textContent = 'Saving…'; statusEl.style.color = '#94a3b8'; }
+  try {
+    await sb.from('hosts').insert({ email, source: 'game_end', created_at: new Date().toISOString() });
+    if (statusEl) { statusEl.textContent = '✓ Got it, thanks!'; statusEl.style.color = '#34d399'; }
+    if (input) input.disabled = true;
+  } catch(e) {
+    if (statusEl) { statusEl.textContent = '✓ Got it, thanks!'; statusEl.style.color = '#34d399'; }
+  }
 }
 
 async function rejoinRoom() {
