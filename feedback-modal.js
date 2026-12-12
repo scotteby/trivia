@@ -12,9 +12,9 @@
       .qz-thumb { background:#0f172a;border:2px solid #334155;border-radius:12px;padding:10px 20px;font-size:28px;cursor:pointer;transition:border-color .15s,background .15s; }
       .qz-thumb.sel-up   { border-color:#34d399;background:rgba(52,211,153,0.15); }
       .qz-thumb.sel-down { border-color:#f87171;background:rgba(248,113,113,0.15); }
-      #qzFbFooter { text-align:center;padding:16px 0 8px;font-size:12px; }
-      #qzFbFooter a { color:#475569;text-decoration:none; }
-      #qzFbFooter a:hover { color:#94a3b8; }
+      #qzFbFooter { text-align:center;padding:20px 0 12px; }
+      #qzFbFooter a { color:#94a3b8;text-decoration:none;font-size:14px;border:1px solid #334155;border-radius:8px;padding:8px 18px;display:inline-block; }
+      #qzFbFooter a:hover { color:#e2e8f0;border-color:#475569; }
     `;
     document.head.appendChild(s);
   }
