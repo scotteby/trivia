@@ -1175,8 +1175,9 @@ function unlockAudio() {
 
 async function startGame() {
   unlockAudio();
-  if (typeof gtag === 'function') {
-    gtag('event', 'conversion', { 'send_to': 'AW-18630227130/GAME_HOSTED_LABEL' });
+  if (typeof gtag === 'function' && !state.conversionFired) {
+    state.conversionFired = true;
+    gtag('event', 'conversion', { 'send_to': 'AW-18630227130/FfWXCITD08sdELrpyrNF' });
   }
 
   if (state.hostPlayer) {
